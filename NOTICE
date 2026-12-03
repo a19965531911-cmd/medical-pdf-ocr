@@ -1,0 +1,36 @@
+# Third-party components
+
+This repository is licensed **AGPL-3.0** because it depends on AGPL-3.0
+components at runtime. It contains only orchestration code; no third-party
+source is redistributed here.
+
+Component licenses, for reference:
+
+## MinerU
+
+- Project: https://github.com/opendatalab/MinerU
+- License: **AGPL-3.0**
+- Used as: `mineru-kit` CLI subprocess, models downloaded at install time
+- Note: AGPL-3.0 applies to MinerU itself. This repository calls its CLI over a
+  process boundary and does not link against or modify it. If you redistribute a
+  combined work that embeds MinerU, AGPL-3.0 obligations apply to that
+  combination.
+
+## PaddleOCR / PaddlePaddle
+
+- Project: https://github.com/PaddlePaddle/PaddleOCR
+- License: **Apache-2.0**
+- Used as: Python package inside a dedicated virtualenv, driven by
+  `scripts/paddle_worker.py` over a JSON pipe
+
+## PyMuPDF
+
+- Project: https://github.com/pymupdf/PyMuPDF
+- License: **AGPL-3.0** (commercial license available from Artifex)
+- Used as: text-layer probing, page rasterisation, invisible text layer
+- **This is the binding dependency that puts this repository under AGPL-3.0.**
+
+## Model weights
+
+MinerU and PaddleOCR model weights are downloaded by the user at install time
+from ModelScope or HuggingFace and are not part of this repository.

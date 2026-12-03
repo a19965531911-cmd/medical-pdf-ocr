@@ -1,0 +1,44 @@
+# Runtime artifacts — never commit these
+environment*
+venvs/
+envs/
+mineru-home/
+paddlex-cache/
+workspace/
+logs/
+*.log
+
+# Model weights can be several GB
+*.gguf
+*.onnx
+*.pdmodel
+*.pdiparams
+*.safetensors
+
+# Outputs of the pipeline itself
+document.md
+document.json
+searchable.pdf
+review.md
+batch_summary.json
+*.medical_ocr_state.json
+.work/
+
+# Source documents must never enter the repo
+*.pdf
+*.docx
+*.pptx
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
